@@ -1,14 +1,14 @@
 (function () {
   const clube = window.CLUBE;
 
-  const { ler, usarConfiguracoes, separarPorTipo, apelido, novo, montarBarras, montarRedes } = window.SITE;
+  const { ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, montarBarras, montarRedes } = window.SITE;
   document.title = clube.nome;
 
   async function carregar() {
     const [[config], patrocinadores, modalidades, agenda] = await Promise.all([
       ler("configuracoes?select=*"),
       ler("patrocinadores?select=*&order=ordem,id"),
-      ler("modalidades?select=nome&order=ordem,id"),
+      ler("modalidades?select=nome,descricao&order=ordem,id"),
       ler("eventos?select=*,modalidades(nome)&order=inicio,id&limit=6"),
     ]);
     usarConfiguracoes(config);
@@ -19,15 +19,21 @@
     setInterval(montarAgenda, 30000);
   }
 
-  // Na home ficam só os nomes: cada um abre a página de modalidades já na escolhida
+  // Uma estátua por modalidade: cada uma abre a página já na escolhida
   function montarModalidades(modalidades) {
-    const secao = document.querySelector(".modalidades");
+    const secao = document.querySelector(".leoes");
     modalidades.forEach((m) => {
-      const a = novo("a", "", m.nome);
+      const a = novo("a");
       a.href = `modalidades.html#${apelido(m.nome)}`;
+      const img = estatua(m.nome, "(max-width: 52rem) 78vw, 40rem");
+      img.alt = "";
+      img.loading = "lazy";
+      const texto = novo("span", "estatua-texto");
+      texto.append(novo("strong", "", m.nome), novo("span", "", m.descricao));
+      a.append(img, texto);
       const li = novo("li");
       li.append(a);
-      secao.querySelector(".esportes").append(li);
+      secao.querySelector("ul").append(li);
     });
     secao.hidden = !modalidades.length;
   }
@@ -152,8 +158,8 @@
     }
   }
 
-  // Filme: carrega e toca só quando aparece na tela, e para na cena final
-  const filme = document.querySelector(".filme");
+  // Filme da abertura: a tocha acende quando a página abre, e ele para na cena final
+  const filme = document.querySelector(".abertura");
   const video = filme.querySelector("video");
   const pausaFilme = filme.querySelector(".pausa");
   let pausadoPelaPessoa = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -165,6 +171,12 @@
   video.addEventListener("pause", estadoFilme);
   video.addEventListener("ended", estadoFilme);
   estadoFilme();
+  // Sem o filme (economia de bateria ou menos movimento), mostra a cena final, com a tocha acesa
+  const semFilme = () => {
+    if (!video.currentTime) video.poster = "img/filme-capa.webp";
+    estadoFilme();
+  };
+  if (pausadoPelaPessoa) semFilme();
   pausaFilme.addEventListener("click", () => {
     pausadoPelaPessoa = !video.paused;
     if (video.paused) video.play().catch(estadoFilme);
@@ -173,7 +185,7 @@
   new IntersectionObserver(
     ([e]) => {
       if (!e.isIntersecting) video.pause();
-      else if (!pausadoPelaPessoa && !video.ended) video.play().catch(estadoFilme);
+      else if (!pausadoPelaPessoa && !video.ended) video.play().catch(semFilme);
     },
     { threshold: 0.25 }
   ).observe(filme);

@@ -36,6 +36,19 @@ window.SITE = (function () {
   const apelido = (nome) =>
     nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+  // Estátuas em img/modalidades. Modalidade nova, sem estátua própria, usa o leão da tocha.
+  const ESTATUAS = ["futebol-de-campo", "futsal", "taekwondo", "boxe", "muay-thai", "jiu-jitsu", "tres-tambores", "tiro-esportivo", "capoeira"];
+  function estatua(nome, sizes) {
+    const arquivo = ESTATUAS.includes(apelido(nome)) ? apelido(nome) : "leao";
+    const img = novo("img");
+    img.width = 1200;
+    img.height = 1604;
+    img.sizes = sizes;
+    img.srcset = [640, 1200].map((l) => `img/modalidades/${arquivo}-${l}.webp ${l}w`).join(", ");
+    img.src = `img/modalidades/${arquivo}-1200.webp`;
+    return img;
+  }
+
   function novo(tag, classe, texto) {
     const el = document.createElement(tag);
     if (classe) el.className = classe;
@@ -140,5 +153,5 @@ window.SITE = (function () {
     lista.hidden = !lista.children.length;
   });
 
-  return { ler, usarConfiguracoes, separarPorTipo, apelido, novo, criarItem, montarBarras, montarRedes, TITULOS };
+  return { ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, criarItem, montarBarras, montarRedes, TITULOS };
 })();

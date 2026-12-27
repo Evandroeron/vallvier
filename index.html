@@ -18,7 +18,7 @@
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/grenze-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=e5441dae">
+  <link rel="stylesheet" href="css/site.css?v=919a855f">
 </head>
 <body>
   <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -43,55 +43,39 @@
 
   <main id="conteudo">
     <section class="abertura" id="inicio">
-      <svg class="fita" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="cetim" gradientUnits="userSpaceOnUse" x1="0" y1="760" x2="1440" y2="60"><stop offset="0.0" stop-color="#4c0610"/><stop offset="0.14" stop-color="#b5121f"/><stop offset="0.29" stop-color="#e23340"/><stop offset="0.43" stop-color="#8a0d18"/><stop offset="0.57" stop-color="#5f0812"/><stop offset="0.71" stop-color="#c91a27"/><stop offset="0.86" stop-color="#e8424c"/><stop offset="1.0" stop-color="#8a0d18"/></linearGradient>
-          <linearGradient id="seda" gradientUnits="userSpaceOnUse" x1="0" y1="760" x2="1440" y2="60"><stop offset="0.0" stop-color="#aab3c2"/><stop offset="0.17" stop-color="#ffffff"/><stop offset="0.33" stop-color="#dfe3ea"/><stop offset="0.5" stop-color="#a9b2c1"/><stop offset="0.67" stop-color="#f4f5f8"/><stop offset="0.83" stop-color="#ffffff"/><stop offset="1.0" stop-color="#c4cad5"/></linearGradient>
-          <linearGradient id="fio-ouro" gradientUnits="userSpaceOnUse" x1="0" y1="760" x2="1440" y2="60"><stop offset="0.0" stop-color="#8d5f1c"/><stop offset="0.2" stop-color="#f3d68a"/><stop offset="0.4" stop-color="#c8922f"/><stop offset="0.6" stop-color="#fbe9b5"/><stop offset="0.8" stop-color="#b98230"/><stop offset="1.0" stop-color="#f3d68a"/></linearGradient>
-        </defs>
-        <g fill="none">
-          <path pathLength="1" stroke="url(#fio-ouro)" stroke-width="24" d="M-80 860 C 445 982 856 720 1036 447 S 1340 128 1560 172"/>
-          <path pathLength="1" stroke="url(#seda)" stroke-width="60" d="M-80 830 C 440 950 830 700 1010 430 S 1330 100 1560 143"/>
-          <path pathLength="1" stroke="url(#cetim)" stroke-width="130" d="M-80 730 C 420 860 760 640 940 380 S 1300 20 1560 60"/>
-        </g>
-      </svg>
+      <video muted playsinline preload="auto" poster="img/filme-inicio.webp" aria-label="No alto das montanhas, a tocha do leão dourado do Vallvier se acende">
+        <source src="video/vallvier-filme.mp4" type="video/mp4">
+        <source src="video/vallvier-filme.webm" type="video/webm">
+      </video>
       <div class="abertura-texto">
-        <h1 data-nome>Vallvier Esporte Club</h1>
-        <p>Um clube novo de Caçador, Santa Catarina, aberto a quem quer fazer parte desde o começo.</p>
+        <img class="abertura-escudo" src="img/escudo-900.webp" width="900" height="1048" alt="Escudo do Vallvier">
+        <h1><span>Vallvier</span> Esporte Club</h1>
+        <p>Criado em Caçador, Santa Catarina, para ir além.</p>
         <div class="acoes">
           <a class="botao" href="#contato" data-assunto="Quero patrocinar">Seja um patrocinador</a>
           <a class="link" href="modalidades.html">Conheça as modalidades</a>
         </div>
       </div>
-      <div class="abertura-escudo"><img src="img/escudo-900.webp" width="900" height="1048" fetchpriority="high"
-           alt="Escudo do Vallvier: leão dourado segurando uma tocha, com montanhas azuis, flores-de-lis e a fita Est. 2026"></div>
+      <button type="button" class="pausa" aria-label="Pausar filme"></button>
     </section>
 
     <section class="agenda" id="agenda" aria-label="Jogos e eventos" hidden></section>
 
+    <section class="leoes" id="modalidades" hidden>
+      <h2>Um leão para cada modalidade</h2>
+      <ul class="estatuas"></ul>
+    </section>
+
     <section class="clube" id="clube">
-      <h2>Estamos no primeiro capítulo</h2>
-      <p class="clube-intro">O clube nasceu em 2026 e está sendo construído agora: equipes, patrocinadores e torcida. Quem chega neste momento ajuda a escrever a história.</p>
+      <div>
+        <h2>Estamos no primeiro capítulo</h2>
+        <p class="clube-intro">O clube nasceu em 2026 e está sendo construído agora: equipes, patrocinadores e torcida. Quem chega neste momento ajuda a escrever a história.</p>
+      </div>
       <ul class="publicos">
-        <li><a href="#contato" data-assunto="Sou atleta"><h3>Atletas</h3><p>Conte sua modalidade, idade e experiência.</p><span>Falar como atleta</span></a></li>
-        <li><a href="#contato" data-assunto="Quero torcer e ajudar"><h3>Torcida</h3><p>Acompanhe e ajude o clube a crescer.</p><span>Falar como torcedor</span></a></li>
-        <li><a href="#contato" data-assunto="Quero patrocinar"><h3>Empresas</h3><p>Coloque sua marca ao lado da nossa.</p><span>Falar sobre patrocínio</span></a></li>
+        <li><a href="#contato" data-assunto="Sou atleta"><h3>Quero competir</h3><p>Conte sua modalidade, idade e experiência.</p></a></li>
+        <li><a href="#contato" data-assunto="Quero torcer e ajudar"><h3>Quero torcer</h3><p>Acompanhe e ajude o clube a crescer.</p></a></li>
+        <li><a href="#contato" data-assunto="Quero patrocinar"><h3>Quero patrocinar</h3><p>Coloque sua marca ao lado da nossa.</p></a></li>
       </ul>
-    </section>
-
-    <section class="filme" aria-label="Filme do clube">
-      <video muted playsinline preload="none" poster="img/filme-capa.webp" aria-label="Um leão dourado ergue uma tocha acesa no alto das montanhas, ao amanhecer">
-        <source src="video/vallvier-filme.mp4" type="video/mp4">
-        <source src="video/vallvier-filme.webm" type="video/webm">
-      </video>
-      <h2>Criado para ir além</h2>
-      <button type="button" class="pausa" aria-label="Pausar filme"></button>
-    </section>
-
-    <section class="modalidades" id="modalidades" hidden>
-      <h2>Modalidades e equipes</h2>
-      <p>Escolha uma modalidade para conhecer a equipe.</p>
-      <ul class="esportes"></ul>
     </section>
 
     <section class="parceiros" aria-label="Patrocinadores do clube">
@@ -193,7 +177,7 @@
   </footer>
 
   <script src="js/config.js?v=13f03c6f"></script>
-  <script src="js/comum.js?v=7ff2a58b"></script>
-  <script src="js/site.js?v=a4cf4dbf"></script>
+  <script src="js/comum.js?v=a75b259b"></script>
+  <script src="js/site.js?v=e9c0e697"></script>
 </body>
 </html>

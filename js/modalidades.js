@@ -1,6 +1,6 @@
 // Página de modalidades: a escolhida fica no endereço, como em modalidades.html#futsal
 (function () {
-  const { ler, usarConfiguracoes, apelido, novo, criarItem, montarBarras, montarRedes } = window.SITE;
+  const { ler, usarConfiguracoes, apelido, estatua, novo, criarItem, montarBarras, montarRedes } = window.SITE;
   const titulo = document.title;
   const nomes = document.querySelector(".esportes");
   const painel = document.querySelector(".esporte");
@@ -11,7 +11,12 @@
     participar.href = `index.html?assunto=modalidade&nome=${encodeURIComponent(m.nome)}#contato`;
     texto.append(novo("h2", "", m.nome), novo("p", "", m.descricao), participar);
 
-    const lado = novo("div");
+    const palco = novo("div", "esporte-palco");
+    const img = estatua(m.nome, "(max-width: 52rem) 100vw, 55vw");
+    img.alt = `Estátua dourada do leão do Vallvier: ${m.nome}`;
+    palco.append(img, texto);
+
+    const lado = novo("div", "esporte-equipe");
     const equipe = novo("ul", "equipe");
     m.pessoas.forEach((p) => {
       const li = novo("li");
@@ -42,7 +47,7 @@
       apoio.forEach((p) => logos.append(criarItem("patrocinador", p)));
       lado.append(logos);
     }
-    painel.replaceChildren(texto, lado);
+    painel.replaceChildren(palco, lado);
     painel.hidden = false;
     document.title = `${m.nome} no ${window.CLUBE.nome}`;
   }
@@ -71,8 +76,9 @@
       const i = Math.max(0, links.findIndex((a) => a.hash === location.hash));
       links.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
       mostrar(modalidades[i], patrocinadores);
-      // Se a equipe ficou para baixo da tela, desce até ela
-      if (location.hash.length > 1 && painel.getBoundingClientRect().top > innerHeight * 0.6) painel.scrollIntoView();
+      // No celular os nomes ficam em uma linha que desliza: mostra o escolhido
+      const { left, width } = links[i].getBoundingClientRect();
+      nomes.scrollBy({ left: left + width / 2 - innerWidth / 2 });
     }
     addEventListener("hashchange", escolher);
     escolher();
