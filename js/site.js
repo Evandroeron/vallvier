@@ -25,7 +25,7 @@
     modalidades.forEach((m) => {
       const a = novo("a");
       a.href = `modalidades.html#${apelido(m.nome)}`;
-      const img = estatua(m.nome, "(max-width: 52rem) 78vw, 40rem");
+      const img = estatua(m.nome, "(max-width: 52rem) 78vw, 28rem");
       img.alt = "";
       img.loading = "lazy";
       const texto = novo("span", "estatua-texto");
@@ -36,6 +36,17 @@
       secao.querySelector("ul").append(li);
     });
     secao.hidden = !modalidades.length;
+    // Setas: andam um leão por vez e se apagam quando a fila chega ao fim
+    const fila = secao.querySelector("ul");
+    const setas = [...secao.querySelectorAll(".setas button")];
+    const limites = () => {
+      setas[0].disabled = fila.scrollLeft < 8;
+      setas[1].disabled = fila.scrollLeft > fila.scrollWidth - fila.clientWidth - 8;
+    };
+    setas.forEach((b) => b.addEventListener("click", () => fila.scrollBy({ left: b.dataset.passo * fila.firstElementChild.offsetWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+    fila.addEventListener("scroll", limites, { passive: true });
+    addEventListener("resize", limites);
+    limites();
   }
 
   // Banner de jogos e eventos. O banco só entrega o que ainda não terminou.

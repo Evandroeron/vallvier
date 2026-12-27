@@ -61,22 +61,24 @@ h2 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
 /* Home: as estátuas lado a lado formam uma paisagem só; a escolhida se ilumina */
 .leoes { padding-top: 6rem; background: var(--noite); color: var(--branco); }
 .leoes[hidden] { display: none; }
-.leoes h2 { padding: 0 var(--lado); max-width: 14em; }
-.estatuas { display: flex; height: min(46rem, 86svh); margin-top: 1rem; -webkit-mask: linear-gradient(transparent, #000 16%); mask: linear-gradient(transparent, #000 16%); }
-.estatuas li { flex: 1 1 0; min-width: 0; transition: flex-grow .6s cubic-bezier(.3, 0, .1, 1); }
-.estatuas a { position: relative; display: block; height: 100%; overflow: hidden; text-decoration: none; }
-.estatuas img { position: absolute; top: 0; left: 50%; width: auto; min-width: 100%; max-width: none; height: 100%; object-fit: cover; transform: translateX(-50%); filter: brightness(.5) saturate(.8); transition: filter .6s; }
-.estatua-texto { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: 6rem 1.1rem 1.5rem; background: linear-gradient(transparent, rgb(1 21 47 / .92) 65%); }
-.estatua-texto strong { font: 500 clamp(1.3rem, 1.75vw, 1.9rem)/1 Grenze, serif; }
-.estatua-texto span { opacity: 0; font-size: 1rem; line-height: 1.35; white-space: nowrap; transition: opacity .3s; }
-@media (min-width: 52.01rem) {
-  .estatuas li:first-child, .estatuas li:is(:hover, :focus-within) { flex-grow: 3.4; }
-  .estatuas:is(:hover, :focus-within) li:first-child:not(:hover, :focus-within) { flex-grow: 1; }
-  .estatuas li:first-child img, .estatuas li:is(:hover, :focus-within) img { filter: none; }
-  .estatuas:is(:hover, :focus-within) li:first-child:not(:hover, :focus-within) img { filter: brightness(.5) saturate(.8); }
-  .estatuas li:is(:hover, :focus-within) strong { color: var(--ouro); }
-  .estatuas li:is(:hover, :focus-within) .estatua-texto span { opacity: 1; transition-delay: .25s; }
-}
+.leoes-topo { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding: 0 var(--lado); }
+.leoes h2 { max-width: 14em; }
+.setas { display: flex; gap: .75rem; }
+.setas button { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 1px solid var(--ouro); border-radius: 50%; background: none; color: var(--ouro); cursor: pointer; }
+.setas button::before { content: ""; width: .7rem; height: .7rem; border: solid currentColor; border-width: 2px 2px 0 0; transform: translateX(-2px) rotate(45deg); }
+.setas button[data-passo="-1"]::before { transform: translateX(2px) rotate(-135deg); }
+.setas button:hover:not(:disabled) { background: var(--metal); color: var(--noite); }
+.setas button:disabled { opacity: .35; cursor: default; }
+.estatuas { display: flex; gap: 1rem; margin-top: 2.5rem; padding: 0 var(--lado) 6rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--lado); scrollbar-width: none; }
+.estatuas::-webkit-scrollbar { display: none; }
+.estatuas li { flex: 0 0 clamp(19rem, 27vw, 27rem); scroll-snap-align: start; }
+.estatuas a { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2px; text-decoration: none; }
+.estatuas img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.3, 0, .1, 1); }
+.estatuas a:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.estatuas a:is(:hover, :focus-visible) strong { color: var(--ouro); }
+.estatua-texto { position: absolute; inset: auto 0 0; display: grid; gap: .35rem; padding: 7rem 1.5rem 1.5rem; background: linear-gradient(transparent, rgb(1 21 47 / .94) 70%); }
+.estatua-texto strong { font: 500 clamp(1.9rem, 2.4vw, 2.5rem)/1 Grenze, serif; }
+.estatua-texto span { font-size: 1.0625rem; line-height: 1.35; }
 .estatuas a:focus-visible { outline-offset: -6px; }
 
 /* Página de modalidades */
@@ -106,16 +108,28 @@ h2 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
 .apoio li > * { display: grid; place-items: center; width: 13rem; height: 5.5rem; padding: .9rem 1.25rem; background: var(--branco); border-radius: 4px; }
 .apoio img { max-height: 100%; width: auto; min-height: 0; object-fit: contain; }
 
+/* Uniforme: o fundo é o mesmo das fotos, para as peças parecerem soltas na página */
+.uniforme { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 3rem clamp(2rem, 6vw, 6rem); padding: 7rem var(--lado); background: #f6f6fa; }
+.uniforme-texto > p { margin-top: 1.5rem; max-width: 30rem; font-size: 1.2rem; }
+.detalhes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; margin-top: 3rem; max-width: 34rem; }
+.detalhes li { display: grid; gap: .6rem; font: 500 1.25rem/1.15 Grenze, serif; }
+.detalhes img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.uniforme-pecas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.uniforme-pecas img { width: 100%; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+
 /* Patrocinadores */
-.faixa { background: var(--branco); padding: 2rem 0 3rem; }
-.faixa-master { background: var(--noite); color: var(--branco); border-top: 1px solid var(--ouro); }
+.parceiros { background: var(--noite); color: var(--branco); border-top: 1px solid var(--ouro); padding-top: 3rem; }
+.faixa { padding: 1.5rem 0 2.5rem; }
 .faixa-apoio { padding-top: 0; }
 .faixa-titulo { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--lado); margin-bottom: .9rem; }
-.faixa h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.faixa h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); color: var(--ouro); }
+.faixa-master h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); color: inherit; }
 .faixa-titulo .pausa { height: 2.75rem; margin-right: -.9rem; }
 .faixa li { padding-right: 1rem; }
-.faixa li > * { display: grid; place-items: center; width: clamp(13rem, 26vw, 19rem); height: clamp(5rem, 9vw, 7rem); padding: .9rem 1.25rem; background: var(--branco); border: 1px solid #d9dee6; border-radius: 2px; }
-.faixa-master li > * { width: clamp(17rem, 34vw, 25rem); height: clamp(6.25rem, 11vw, 8.5rem); border: 0; }
+.faixa li > * { display: grid; place-items: center; width: clamp(13rem, 26vw, 19rem); height: clamp(5rem, 9vw, 7rem); padding: .9rem 1.25rem; background: var(--branco); border-radius: 2px; }
+.faixa-master li { padding: 8px 1.5rem 8px 8px; }
+.faixa-master li > * { width: clamp(19rem, 38vw, 30rem); height: clamp(7.5rem, 13vw, 10.5rem); padding: 1.25rem 2rem; outline: 1px solid var(--ouro); outline-offset: 7px; }
+.faixa-apoio li > * { width: clamp(10rem, 18vw, 13rem); height: clamp(4rem, 6.5vw, 5rem); padding: .7rem 1rem; }
 .fixa .corre { overflow: visible; padding: 0 var(--lado); }
 .fixa ul { display: flex; flex-wrap: wrap; gap: 1rem; }
 .fixa li { padding: 0; max-width: 100%; }
@@ -172,6 +186,7 @@ h2 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
 /* Escudo */
 .escudo { background: var(--veu), url(../img/flor-de-lis.svg), radial-gradient(50% 70% at 75% 45%, #0b3d73, var(--noite)); color: var(--branco); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); padding: 8rem var(--lado); }
 .guia { margin: 1rem 0 1.5rem; }
+.escudo-intro { margin-top: 1.25rem; max-width: 30rem; font-size: 1.2rem; }
 .simbolos li { padding: .35rem 0 .9rem; border-top: 1px solid var(--fio); }
 .simbolos button { width: 100%; padding: .45rem 0; border: 0; background: none; color: inherit; text-align: left; font: 500 1.9rem/1.1 Grenze, serif; cursor: pointer; }
 .simbolos button:hover { color: var(--ouro); }
@@ -221,8 +236,8 @@ form .botao { justify-self: start; }
 
 /* Página de patrocinadores */
 .topo nav a[aria-current] { color: var(--ouro); }
-.ver-todos { padding: 0 var(--lado) 2.5rem; background: var(--branco); }
-.ver-todos a { display: inline-block; padding: .6rem 0; font-weight: 600; }
+.ver-todos { padding: 0 var(--lado) 4rem; }
+.ver-todos a { display: inline-block; padding: .6rem 0; font-weight: 600; color: var(--ouro); }
 .lista-topo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem clamp(2rem, 6vw, 6rem); padding: 6rem var(--lado); background: var(--veu), url(../img/flor-de-lis.svg), radial-gradient(55% 80% at 75% 45%, #0d4581, var(--marinho) 60%, var(--noite)); color: var(--branco); }
 .lista-topo h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .92; }
 .lista-topo p { max-width: 26em; margin-top: 1.5rem; font-size: 1.25rem; }
@@ -288,14 +303,6 @@ a.marca-empresa:hover .placa { border-color: #b98230; }
   .abertura-texto p { margin: .75rem 0 1.25rem; font-size: 1.125rem; }
   .abertura:has(+ .agenda:not([hidden])) { min-height: 0; }
   .abertura:has(+ .agenda:not([hidden])) .abertura-texto { padding-top: 34svh; }
-  .leoes { padding-top: 3.5rem; }
-  .estatuas { height: auto; margin-top: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .estatuas li { flex: 0 0 78vw; scroll-snap-align: center; }
-  .estatuas a { aspect-ratio: 3 / 4; height: auto; }
-  .estatuas img { filter: none; }
-  .estatua-texto { padding-inline: 1.5rem; }
-  .estatua-texto strong { font-size: 2.4rem; }
-  .estatua-texto span { opacity: 1; white-space: normal; }
   .modalidades { padding: 1.75rem 0 4.5rem; }
   .esportes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .esporte-palco { align-items: end; min-height: 0; padding: 88vw var(--lado) 2.5rem; }
@@ -304,12 +311,23 @@ a.marca-empresa:hover .placa { border-color: #b98230; }
   .esporte h2 { font-size: clamp(3.25rem, 17vw, 6rem); }
   .esporte-texto p { margin: 1rem 0 1.5rem; font-size: 1.2rem; }
   .clube { grid-template-columns: 1fr; padding-block: 5rem; }
+  .leoes { padding-top: 3.5rem; }
+  .setas { display: none; }
+  .estatuas { margin-top: 1.5rem; padding-bottom: 4rem; }
+  .estatuas li { flex-basis: 78vw; scroll-snap-align: center; }
+  .uniforme { grid-template-columns: 1fr; gap: 2rem; padding-block: 5rem; }
+  .uniforme-texto > p { margin-top: 0; }
+  .uniforme-pecas { order: 1; }
+  .detalhes { order: 2; margin-top: 0; }
+  .uniforme-texto { display: contents; }
+  .escudo-intro { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .esporte-palco img, .abertura-cena { animation: none; }
-  .estatuas li, .estatuas img { transition: none; }
+  .estatuas img { transition: none; }
+  .estatuas { scroll-behavior: auto; }
   .palco img { transition: none; }
   .trilho { animation: none; }
   .corre { overflow-x: auto; }

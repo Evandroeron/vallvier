@@ -18,7 +18,7 @@
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/grenze-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=392a12ef">
+  <link rel="stylesheet" href="css/site.css?v=6a7403c6">
 </head>
 <body>
   <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -58,7 +58,13 @@
     <section class="agenda" id="agenda" aria-label="Jogos e eventos" hidden></section>
 
     <section class="leoes" id="modalidades" hidden>
-      <h2>Um leão para cada modalidade</h2>
+      <div class="leoes-topo">
+        <h2>Um leão para cada modalidade</h2>
+        <div class="setas">
+          <button type="button" data-passo="-1" aria-label="Modalidades anteriores"></button>
+          <button type="button" data-passo="1" aria-label="Próximas modalidades"></button>
+        </div>
+      </div>
       <ul class="estatuas"></ul>
     </section>
 
@@ -90,9 +96,27 @@
       <p class="ver-todos"><a href="patrocinadores.html">Ver todos os patrocinadores</a></p>
     </section>
 
+    <section class="uniforme" id="uniforme">
+      <div class="uniforme-texto">
+        <h2>O uniforme</h2>
+        <p>Azul-marinho, com filetes dourados e as três cores na manga. Nas costas vai o lema do clube, <span lang="fr">Plus loin toujours</span>: sempre mais longe.</p>
+        <ul class="detalhes">
+          <li><img src="img/uniforme/gola.webp" width="572" height="340" loading="lazy" alt="">Monograma na gola</li>
+          <li><img src="img/uniforme/escudo.webp" width="572" height="436" loading="lazy" alt="">Escudo no peito</li>
+          <li><img src="img/uniforme/manga.webp" width="572" height="332" loading="lazy" alt="">Três cores no punho</li>
+          <li><img src="img/uniforme/lateral.webp" width="572" height="386" loading="lazy" alt="">Recorte lateral em tela</li>
+        </ul>
+      </div>
+      <div class="uniforme-pecas">
+        <img src="img/uniforme/frente.webp" width="920" height="1840" loading="lazy" alt="Camisa e calção azul-marinho do Vallvier, de frente, com o escudo no peito">
+        <img src="img/uniforme/costas.webp" width="920" height="1840" loading="lazy" alt="Camisa e calção do Vallvier, de costas, com o número 10 em dourado">
+      </div>
+    </section>
+
     <section class="escudo" id="escudo">
       <div class="escudo-texto">
         <h2>O que o nosso escudo conta</h2>
+        <p class="escudo-intro">O leão do escudo é o mesmo que entra em campo. No escudo ele guarda a tocha; nas modalidades, veste o uniforme e compete.</p>
         <p class="guia">Toque em um símbolo para ver de perto.</p>
         <ul class="simbolos">
           <li><button type="button" aria-pressed="false" data-x="53" data-y="57" data-zoom="2.2">O leão</button>
@@ -174,6 +198,6 @@
 
   <script src="js/config.js?v=13f03c6f"></script>
   <script src="js/comum.js?v=a75b259b"></script>
-  <script src="js/site.js?v=a2db3e10"></script>
+  <script src="js/site.js?v=4061161c"></script>
 </body>
 </html>
