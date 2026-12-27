@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#02244b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ldtaqveoomspqwicuhrv.supabase.co; img-src 'self' https: blob: data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Painel do Vallvier</title>
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <main id="entrada" hidden>
+    <img src="../img/escudo-160.webp" width="96" height="112" alt="">
+    <form id="form-entrar">
+      <h1>Painel do Vallvier</h1>
+      <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+      <button class="principal">Entrar</button>
+      <p class="recado" role="alert"></p>
+    </form>
+    <form id="form-senha" hidden>
+      <h1>Crie sua senha</h1>
+      <p>A senha provisória só serve para este primeiro acesso.</p>
+      <label>Nova senha<input name="nova" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Repita a nova senha<input name="repetida" type="password" autocomplete="new-password" minlength="10" required></label>
+      <p>Use pelo menos 10 caracteres.</p>
+      <button class="principal">Salvar senha</button>
+      <p class="recado" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="painel" hidden>
+    <header>
+      <strong>Painel do Vallvier</strong>
+      <span><a href="../" target="_blank" rel="noopener">Ver o site</a><button type="button" id="sair">Sair</button></span>
+    </header>
+    <nav aria-label="Seções do painel">
+      <button type="button" data-aba="inicio">Início</button>
+      <button type="button" data-aba="agenda">Jogos e eventos</button>
+      <button type="button" data-aba="barra">Barra do topo</button>
+      <button type="button" data-aba="patrocinadores">Patrocinadores</button>
+      <button type="button" data-aba="modalidades">Modalidades e equipes</button>
+      <button type="button" data-aba="contato">Contato e redes</button>
+      <button type="button" data-aba="conta">Minha conta</button>
+    </nav>
+    <main id="conteudo"></main>
+  </div>
+
+  <dialog id="janela"><form method="dialog"></form></dialog>
+  <p id="aviso" role="status"></p>
+
+  <script src="supabase-2.121.0.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vallvier Esporte Club</title>
+  <meta name="description" content="Site oficial do Vallvier Esporte Club, de Caçador, Santa Catarina. Conheça as modalidades, os jogos e as formas de apoiar.">
+  <meta name="theme-color" content="#f0b72f">
+  <meta property="og:title" content="Vallvier Esporte Club">
+  <meta property="og:description" content="Clube de Caçador, Santa Catarina. Conheça as modalidades, os jogos e as formas de apoiar.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/grenze-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="cabeca">
+  <div class="avisos" role="region" aria-label="Avisos do clube">
+    <div class="corre" data-corre="avisos" data-ritmo="45"></div>
+    <button type="button" class="pausa" aria-label="Pausar avisos"></button>
+  </div>
+  <header class="topo">
+    <a class="marca" href="#inicio"><img src="img/escudo-160.webp" width="160" height="186" alt=""><span data-nome>Vallvier Esporte Club</span></a>
+    <nav aria-label="Principal">
+      <a class="nav-agenda so-largo" href="#agenda" hidden>Agenda</a>
+      <a href="#clube">O clube</a>
+      <a href="#modalidades">Modalidades</a>
+      <a class="so-largo" href="#escudo">O escudo</a>
+      <a href="#patrocinio">Patrocínio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+  </div>
+
+  <main id="conteudo">
+    <section class="abertura" id="inicio">
+      <svg class="fita" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none">
+          <path pathLength="1" stroke="#f0b72f" stroke-width="24" d="M-80 860 C 445 982 856 720 1036 447 S 1340 128 1560 172"/>
+          <path pathLength="1" stroke="#fff" stroke-width="60" d="M-80 830 C 440 950 830 700 1010 430 S 1330 100 1560 143"/>
+          <path pathLength="1" stroke="#d5121e" stroke-width="130" d="M-80 730 C 420 860 760 640 940 380 S 1300 20 1560 60"/>
+        </g>
+      </svg>
+      <div class="abertura-texto">
+        <h1 data-nome>Vallvier Esporte Club</h1>
+        <p>Um clube novo de Caçador, Santa Catarina, aberto a quem quer fazer parte desde o começo.</p>
+        <div class="acoes">
+          <a class="botao" href="#contato" data-assunto="Quero patrocinar">Seja um patrocinador</a>
+          <a class="link" href="#modalidades">Conheça as modalidades</a>
+        </div>
+      </div>
+      <img class="abertura-escudo" src="img/escudo-900.webp" width="900" height="1048" fetchpriority="high"
+           alt="Escudo do Vallvier: leão dourado segurando uma tocha, com montanhas azuis, flores-de-lis e a fita Est. 2026">
+    </section>
+
+    <section class="agenda" id="agenda" aria-label="Jogos e eventos" hidden></section>
+
+    <section class="clube" id="clube">
+      <h2>Estamos no primeiro capítulo</h2>
+      <p class="clube-intro">O clube nasceu em 2026 e está sendo construído agora: equipes, patrocinadores e torcida. Quem chega neste momento ajuda a escrever a história.</p>
+      <ul class="publicos">
+        <li><a href="#contato" data-assunto="Sou atleta"><h3>Atletas</h3><p>Conte sua modalidade, idade e experiência.</p><span>Falar como atleta</span></a></li>
+        <li><a href="#contato" data-assunto="Quero torcer e ajudar"><h3>Torcida</h3><p>Acompanhe e ajude o clube a crescer.</p><span>Falar como torcedor</span></a></li>
+        <li><a href="#contato" data-assunto="Quero patrocinar"><h3>Empresas</h3><p>Coloque sua marca ao lado da nossa.</p><span>Falar sobre patrocínio</span></a></li>
+      </ul>
+    </section>
+
+    <section class="filme" aria-label="Filme do clube">
+      <video muted playsinline preload="none" poster="img/filme-capa.webp" aria-label="Um leão dourado ergue uma tocha acesa no alto das montanhas, ao amanhecer">
+        <source src="video/vallvier-filme.mp4" type="video/mp4">
+        <source src="video/vallvier-filme.webm" type="video/webm">
+      </video>
+      <h2>Criado para ir além</h2>
+      <button type="button" class="pausa" aria-label="Pausar filme"></button>
+    </section>
+
+    <section class="modalidades" id="modalidades" hidden>
+      <h2>Modalidades e equipes</h2>
+      <p>Escolha uma modalidade.</p>
+      <ul class="esportes"></ul>
+      <div class="esporte" aria-live="polite"></div>
+    </section>
+
+    <section class="parceiros" aria-label="Patrocinadores do clube">
+      <div class="faixa faixa-master">
+        <div class="faixa-titulo"><h2>Patrocinadores master</h2><button type="button" class="pausa" aria-label="Pausar patrocinadores master"></button></div>
+        <div class="corre" data-corre="master" data-ritmo="40"></div>
+      </div>
+      <div class="faixa">
+        <div class="faixa-titulo"><h2>Patrocinadores oficiais</h2><button type="button" class="pausa" aria-label="Pausar patrocinadores oficiais"></button></div>
+        <div class="corre" data-corre="oficiais" data-ritmo="40"></div>
+      </div>
+      <div class="faixa faixa-apoio">
+        <div class="faixa-titulo"><h2>Apoiadores</h2><button type="button" class="pausa" aria-label="Pausar apoiadores"></button></div>
+        <div class="corre" data-corre="apoiadores" data-ritmo="40"></div>
+      </div>
+    </section>
+
+    <section class="escudo" id="escudo">
+      <div class="escudo-texto">
+        <h2>O que o nosso escudo conta</h2>
+        <p class="guia">Toque em um símbolo para ver de perto.</p>
+        <ul class="simbolos">
+          <li><button type="button" aria-pressed="false" data-x="53" data-y="57" data-zoom="2.2">O leão</button>
+            <p>De pé e de perfil, como manda a heráldica. É a coragem de começar do zero.</p></li>
+          <li><button type="button" aria-pressed="false" data-x="39" data-y="48" data-zoom="3.6">A tocha</button>
+            <p>Uma chama nas patas do leão, para passar adiante a cada geração.</p></li>
+          <li><button type="button" aria-pressed="false" data-x="28" data-y="59" data-zoom="3.4">As montanhas</button>
+            <p>Picos nevados sobre campos verdes: aonde queremos chegar e o chão de onde saímos.</p></li>
+          <li><button type="button" aria-pressed="false" data-x="69" data-y="46" data-zoom="3.8">As flores-de-lis</button>
+            <p>Cobrem todo o campo dourado. São um sinal antigo de honra.</p></li>
+          <li><button type="button" aria-pressed="false" data-x="50" data-y="15.5" data-zoom="3.2">O monograma</button>
+            <p>V, E e C entrelaçados: as iniciais do clube.</p></li>
+          <li><button type="button" aria-pressed="false" data-x="50" data-y="73" data-zoom="1.9">A fita</button>
+            <p>Leva o ano em que tudo começou, 2026.</p></li>
+        </ul>
+      </div>
+      <div class="palco-area">
+        <div class="palco"><img src="img/escudo-2000.webp" width="2000" height="2328" loading="lazy" alt="Escudo completo do clube"></div>
+        <button type="button" class="ver-inteiro" hidden>Ver o escudo inteiro</button>
+      </div>
+    </section>
+
+    <section class="patrocinio" id="patrocinio">
+      <div>
+        <h2>Sua marca com o Vallvier desde o início</h2>
+        <p>Cada parceria é montada em conversa com a empresa, de acordo com o que ela precisa.</p>
+        <a class="botao" href="#contato" data-assunto="Quero patrocinar">Quero patrocinar</a>
+      </div>
+      <div class="onde">
+        <h3>Onde sua marca pode aparecer</h3>
+        <ul>
+          <li>Uniformes de jogo e de treino</li>
+          <li>Site e redes sociais do clube</li>
+          <li>Eventos e apresentações</li>
+          <li>Materiais e produtos oficiais</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <div>
+        <h2>Fale com o clube</h2>
+        <p>Preencha e continue a conversa pelo WhatsApp. A mensagem já vai pronta, é só enviar.</p>
+        <ul class="redes" hidden></ul>
+      </div>
+      <form id="form-contato">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="name" required>
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto">
+          <option>Quero patrocinar</option>
+          <option>Quero participar de uma modalidade</option>
+          <option>Sou atleta</option>
+          <option>Quero torcer e ajudar</option>
+          <option>Imprensa</option>
+          <option>Outro assunto</option>
+        </select>
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+        <button class="botao" type="submit">Continuar no WhatsApp</button>
+        <p id="aviso" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img src="img/escudo-160.webp" width="160" height="186" loading="lazy" alt="">
+    <p><strong data-nome>Vallvier Esporte Club</strong>Caçador, Santa Catarina<br>Fundado em 2026</p>
+    <nav aria-label="Rodapé">
+      <a href="#clube">O clube</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#escudo">O escudo</a>
+      <a href="#patrocinio">Patrocínio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <ul class="redes" hidden></ul>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
