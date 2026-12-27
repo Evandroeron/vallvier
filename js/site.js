@@ -197,43 +197,7 @@
     simbolos[0].focus({ preventScroll: true });
   });
 
-  // Links que já escolhem o assunto e, às vezes, começam a mensagem
-  const form = document.querySelector("#form-contato");
-  let sugestao = "";
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest("[data-assunto]");
-    if (!link) return;
-    form.elements.assunto.value = link.dataset.assunto;
-    // Nunca apaga o que a pessoa já escreveu
-    const { mensagem } = form.elements;
-    if (mensagem.value.trim() === sugestao) mensagem.value = sugestao = link.dataset.mensagem ?? "";
-  });
-
-  // Quem vem das outras páginas já chega com o assunto escolhido
-  const vindo = new URLSearchParams(location.search);
-  if (vindo.get("assunto") === "patrocinio") form.elements.assunto.value = "Quero patrocinar";
-  if (vindo.get("assunto") === "modalidade") {
-    form.elements.assunto.value = "Quero participar de uma modalidade";
-    const nome = (vindo.get("nome") ?? "").slice(0, 60);
-    if (nome) form.elements.mensagem.value = sugestao = `Tenho interesse em ${nome}.`;
-  }
-
-  // Formulário: abre o WhatsApp com a mensagem pronta
-  const aviso = document.querySelector("#aviso");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const numero = clube.whatsapp.replace(/\D/g, "");
-    if (!numero) {
-      aviso.textContent = "O WhatsApp do clube ainda não foi cadastrado neste site. Sua mensagem não foi enviada.";
-      return;
-    }
-    aviso.textContent = "";
-    const d = new FormData(form);
-    const texto = `Olá! Meu nome é ${d.get("nome").trim()}.\nAssunto: ${d.get("assunto")}\n\n${d.get("mensagem").trim()}`;
-    window.location.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-  });
-
-  // Quem chega por um link como #contato: enquanto a página carrega e muda de altura,
+  // Quem chega por um link como #escudo: enquanto a página carrega e muda de altura,
   // mantém a parte pedida no lugar, até a pessoa mexer na página
   const alvo = location.hash && document.getElementById(location.hash.slice(1));
   if (alvo) {

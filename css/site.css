@@ -218,6 +218,8 @@ h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
 
 /* Contato */
 .contato { background: var(--marinho); color: var(--branco); display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem clamp(2rem, 8vw, 8rem); padding: 8rem var(--lado); }
+.contato { min-height: calc(100svh - 16rem); align-items: start; }
+.contato h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); }
 .contato > div p { margin-top: 1.25rem; max-width: 28rem; }
 .redes { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; }
 .redes[hidden] { display: none; }

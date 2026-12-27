@@ -8,7 +8,7 @@
   function mostrar(m, patrocinadores) {
     const texto = novo("div", "esporte-texto");
     const participar = novo("a", "botao", "Quero participar");
-    participar.href = `index.html?assunto=modalidade&nome=${encodeURIComponent(m.nome)}#contato`;
+    participar.href = `contato.html?assunto=modalidade&nome=${encodeURIComponent(m.nome)}`;
     texto.append(novo("h2", "", m.nome), novo("p", "", m.descricao), participar);
 
     const palco = novo("div", "esporte-palco");
