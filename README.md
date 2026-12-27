@@ -13,6 +13,7 @@ Se o banco de dados mudar de endereço, atualize `js/config.js` e a linha `Conte
 ## O que editar nos arquivos
 
 - `js/config.js`: nome do clube e o conteúdo de reserva, usado só se o banco estiver fora do ar.
+- `modalidades.html`: a página das modalidades e equipes, que também vêm do painel.
 - `patrocinadores.html`: a página com todos os patrocinadores; as empresas vêm do painel.
 - `index.html`: os demais textos da página. O nome também está no `<title>` e nas descrições do topo.
 - `video/`: filme do leão, em MP4 e WebM (o mesmo filme nos dois). A capa é `img/filme-capa.webp`.

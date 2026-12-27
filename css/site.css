@@ -64,11 +64,14 @@ h2 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
 .modalidades[hidden] { display: none; }
 .modalidades > p { margin: 1.25rem 0 2.75rem; }
 .esportes { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.25rem, 3vw, 2.75rem); }
-.esportes button { min-height: 2.75rem; padding: .2rem 0 .35rem; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font: 500 clamp(1.6rem, 3.4vw, 2.75rem)/1.1 Grenze, serif; cursor: pointer; }
-.esportes button:hover { border-color: rgb(255 255 255 / .5); }
-.esportes button[aria-pressed="true"] { color: var(--ouro); border-color: var(--ouro); }
+.esportes a { display: block; min-height: 2.75rem; padding: .2rem 0 .35rem; border-bottom: 2px solid transparent; text-decoration: none; font: 500 clamp(1.6rem, 3.4vw, 2.75rem)/1.1 Grenze, serif; }
+.esportes a:hover { border-color: rgb(255 255 255 / .5); }
+.esportes a[aria-current] { color: var(--ouro); border-color: var(--ouro); }
 .esporte { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--ouro); outline: 1px solid var(--fio); outline-offset: 6px; }
-.esporte h3 { font-size: clamp(2.2rem, 4.5vw, 3.75rem); color: var(--ouro); }
+.esporte[hidden] { display: none; }
+.modalidades-pagina { min-height: 70svh; padding-block: 5rem 7rem; }
+.modalidades-pagina h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .92; }
+.esporte h2 { font-size: clamp(2.2rem, 4.5vw, 3.75rem); color: var(--ouro); }
 .esporte-texto p { margin: .75rem 0 1.5rem; }
 .equipe-vazia { font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.15 Grenze, serif; max-width: 20em; }
 .equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem 2rem; }
@@ -76,7 +79,7 @@ h2 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); }
 .equipe img, .iniciais { flex: none; width: 5rem; height: 6rem; border-radius: 4px; object-fit: cover; }
 .iniciais { display: grid; place-items: center; background: var(--metal); color: var(--noite); font: 500 2rem/1 Grenze, serif; }
 .equipe strong, .equipe div span { display: block; line-height: 1.35; overflow-wrap: anywhere; }
-.esporte h4 { margin: 2.25rem 0 .9rem; font: 600 1.35rem/1.1 Grenze, serif; }
+.esporte h3 { margin: 2.25rem 0 .9rem; font: 600 1.35rem/1.1 Grenze, serif; }
 .apoio { display: flex; flex-wrap: wrap; gap: 1rem; }
 .apoio li > * { display: grid; place-items: center; width: 13rem; height: 5.5rem; padding: .9rem 1.25rem; background: var(--branco); border-radius: 4px; }
 .apoio img { max-height: 100%; width: auto; min-height: 0; object-fit: contain; }
@@ -249,6 +252,7 @@ a.marca-empresa:hover .placa { border-color: #b98230; }
   .topo { padding-block: .4rem; }
   .so-largo { display: none; }
   .modalidades { padding-block: 5rem; }
+  .modalidades-pagina { padding-block: 3rem 4.5rem; }
   .esporte { grid-template-columns: 1fr; margin-top: 1.75rem; }
   .publicos { grid-template-columns: 1fr; }
   .publicos li a, .publicos li:first-child a, .publicos li:last-child a { padding: 2rem var(--lado) 1.75rem; }

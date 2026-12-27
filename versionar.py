@@ -3,7 +3,7 @@ Marca cada CSS e JS com um código do conteúdo, para o navegador nunca misturar
 import hashlib, pathlib, re
 
 raiz = pathlib.Path(__file__).parent
-for pagina in (raiz / "index.html", raiz / "patrocinadores.html", raiz / "painel/index.html"):
+for pagina in (raiz / "index.html", raiz / "patrocinadores.html", raiz / "modalidades.html", raiz / "painel/index.html"):
     def marcar(m):
         codigo = hashlib.sha256((pagina.parent / m[2]).read_bytes()).hexdigest()[:8]
         return f'{m[1]}="{m[2]}?v={codigo}"'

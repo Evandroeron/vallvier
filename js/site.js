@@ -1,84 +1,34 @@
 (function () {
   const clube = window.CLUBE;
 
-  const { ler, usarConfiguracoes, separarPorTipo, novo, criarItem, montarBarras, montarRedes } = window.SITE;
+  const { ler, usarConfiguracoes, separarPorTipo, apelido, novo, montarBarras, montarRedes } = window.SITE;
   document.title = clube.nome;
 
   async function carregar() {
     const [[config], patrocinadores, modalidades, agenda] = await Promise.all([
       ler("configuracoes?select=*"),
       ler("patrocinadores?select=*&order=ordem,id"),
-      ler("modalidades?select=*,pessoas(*),patrocinador_modalidades(patrocinador_id)&order=ordem,id&pessoas.order=ordem,id"),
+      ler("modalidades?select=nome&order=ordem,id"),
       ler("eventos?select=*,modalidades(nome)&order=inicio,id&limit=6"),
     ]);
     usarConfiguracoes(config);
     clube.parceiros = separarPorTipo(patrocinadores);
-    montarModalidades(modalidades, patrocinadores);
+    montarModalidades(modalidades);
     clube.agenda = agenda;
     montarAgenda();
     setInterval(montarAgenda, 30000);
   }
 
-  function montarModalidades(modalidades, patrocinadores) {
+  // Na home ficam só os nomes: cada um abre a página de modalidades já na escolhida
+  function montarModalidades(modalidades) {
     const secao = document.querySelector(".modalidades");
-    const nomes = secao.querySelector(".esportes");
-    const painel = secao.querySelector(".esporte");
-
-    function mostrarModalidade(m) {
-      const texto = novo("div", "esporte-texto");
-      const participar = novo("a", "botao", "Quero participar");
-      participar.href = "#contato";
-      participar.dataset.assunto = "Quero participar de uma modalidade";
-      participar.dataset.mensagem = `Tenho interesse em ${m.nome}.`;
-      texto.append(novo("h3", "", m.nome), novo("p", "", m.descricao), participar);
-
-      const lado = novo("div");
-      const equipe = novo("ul", "equipe");
-      m.pessoas.forEach((p) => {
-        const li = novo("li");
-        if (p.foto) {
-          const foto = novo("img");
-          foto.src = p.foto;
-          foto.alt = "";
-          li.append(foto);
-        } else {
-          const iniciais = p.nome.trim().split(/\s+/).map((n) => n[0]);
-          li.append(novo("span", "iniciais", iniciais[0] + (iniciais.length > 1 ? iniciais.at(-1) : "")));
-          li.lastChild.setAttribute("aria-hidden", "true");
-        }
-        const dados = novo("div");
-        dados.append(novo("strong", "", p.nome), novo("span", "", p.funcao));
-        if (p.detalhe) dados.append(novo("span", "", p.detalhe));
-        li.append(dados);
-        equipe.append(li);
-      });
-      if (m.pessoas.length) lado.append(equipe);
-      else lado.append(novo("p", "equipe-vazia", "Esta equipe está sendo formada. Você pode ser um dos primeiros."));
-
-      const ids = m.patrocinador_modalidades.map((v) => v.patrocinador_id);
-      const apoio = patrocinadores.filter((p) => ids.includes(p.id));
-      if (apoio.length) {
-        lado.append(novo("h4", "", "Patrocinadores da modalidade"));
-        const logos = novo("ul", "apoio");
-        apoio.forEach((p) => logos.append(criarItem("patrocinador", p)));
-        lado.append(logos);
-      }
-      painel.replaceChildren(texto, lado);
-    }
-
     modalidades.forEach((m) => {
-      const botao = novo("button", "", m.nome);
-      botao.type = "button";
-      botao.setAttribute("aria-pressed", "false");
-      botao.addEventListener("click", () => {
-        nomes.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
-        mostrarModalidade(m);
-      });
+      const a = novo("a", "", m.nome);
+      a.href = `modalidades.html#${apelido(m.nome)}`;
       const li = novo("li");
-      li.append(botao);
-      nomes.append(li);
+      li.append(a);
+      secao.querySelector(".esportes").append(li);
     });
-    nomes.querySelector("button")?.click();
     secao.hidden = !modalidades.length;
   }
 
@@ -268,8 +218,14 @@
     if (mensagem.value.trim() === sugestao) mensagem.value = sugestao = link.dataset.mensagem ?? "";
   });
 
-  // Quem vem da página de patrocinadores já chega com o assunto escolhido
-  if (new URLSearchParams(location.search).get("assunto") === "patrocinio") form.elements.assunto.value = "Quero patrocinar";
+  // Quem vem das outras páginas já chega com o assunto escolhido
+  const vindo = new URLSearchParams(location.search);
+  if (vindo.get("assunto") === "patrocinio") form.elements.assunto.value = "Quero patrocinar";
+  if (vindo.get("assunto") === "modalidade") {
+    form.elements.assunto.value = "Quero participar de uma modalidade";
+    const nome = (vindo.get("nome") ?? "").slice(0, 60);
+    if (nome) form.elements.mensagem.value = sugestao = `Tenho interesse em ${nome}.`;
+  }
 
   // Formulário: abre o WhatsApp com a mensagem pronta
   const aviso = document.querySelector("#aviso");

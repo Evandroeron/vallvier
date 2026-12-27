@@ -32,6 +32,10 @@ window.SITE = (function () {
     modalidades: patrocinadores.filter((p) => p.nivel === "modalidade"),
   });
 
+  // "Tiro esportivo" vira "tiro-esportivo", para usar no endereço
+  const apelido = (nome) =>
+    nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
   function novo(tag, classe, texto) {
     const el = document.createElement(tag);
     if (classe) el.className = classe;
@@ -136,5 +140,5 @@ window.SITE = (function () {
     lista.hidden = !lista.children.length;
   });
 
-  return { ler, usarConfiguracoes, separarPorTipo, novo, criarItem, montarBarras, montarRedes, TITULOS };
+  return { ler, usarConfiguracoes, separarPorTipo, apelido, novo, criarItem, montarBarras, montarRedes, TITULOS };
 })();
