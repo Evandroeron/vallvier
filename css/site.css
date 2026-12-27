@@ -219,6 +219,32 @@ form .botao { justify-self: start; }
 .rodape .redes { margin: 0; grid-column: 2; }
 .rodape a, .redes a, .acoes .link { display: inline-block; padding: .55rem 0; }
 
+/* Página de patrocinadores */
+.topo nav a[aria-current] { color: var(--ouro); }
+.ver-todos { padding: 0 var(--lado) 2.5rem; background: var(--branco); }
+.ver-todos a { display: inline-block; padding: .6rem 0; font-weight: 600; }
+.lista-topo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem clamp(2rem, 6vw, 6rem); padding: 6rem var(--lado); background: var(--veu), url(../img/flor-de-lis.svg), radial-gradient(55% 80% at 75% 45%, #0d4581, var(--marinho) 60%, var(--noite)); color: var(--branco); }
+.lista-topo h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .92; }
+.lista-topo p { max-width: 26em; margin-top: 1.5rem; font-size: 1.25rem; }
+.lista-master h2 { margin-bottom: 1.75rem; color: var(--ouro); font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.lista-master ul { display: grid; gap: 3rem; }
+.lista { padding: 5rem var(--lado); background: var(--branco); }
+.lista + .lista { padding-top: 0; }
+.lista h2 { margin-bottom: 2.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid #b98230; font-size: clamp(2.2rem, 4.5vw, 3.5rem); }
+.lista ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; }
+.marca-empresa { display: grid; justify-items: start; text-decoration: none; }
+.placa { display: grid; place-items: center; width: 100%; height: 11rem; margin-bottom: 1.1rem; padding: 1.75rem 2rem; background: #fff; border: 1px solid #d9dee6; border-radius: 2px; transition: border-color .3s; }
+.placa img { width: auto; max-height: 100%; min-height: 0; object-fit: contain; }
+.marca-empresa strong { font: 500 1.7rem/1.1 Grenze, serif; }
+.visitar { margin-top: .4rem; font-size: 1rem; text-decoration: underline; text-underline-offset: .25em; }
+a.marca-empresa:hover .placa { border-color: #b98230; }
+.lista-master .placa { height: clamp(11rem, 19vw, 16rem); margin-bottom: 1.75rem; border: 0; outline: 1px solid var(--ouro); outline-offset: 7px; }
+.lista-master .marca-empresa strong { font-size: 2.1rem; }
+.lista-apoiadores ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+.lista-apoiadores .placa { height: 8rem; padding: 1.25rem; }
+.lista-apoiadores strong { font-size: 1.35rem; }
+.lista-convite { grid-template-columns: 1fr; }
+
 @media (max-width: 52rem) {
   .topo { padding-block: .4rem; }
   .so-largo { display: none; }
@@ -264,6 +290,10 @@ form .botao { justify-self: start; }
   .filme h2 { position: static; max-width: none; padding: 1.5rem var(--lado) 2.25rem; text-shadow: none; }
   .filme .pausa { bottom: auto; top: calc(min(118vw, 70svh) - 3.75rem); }
   .patrocinio, .contato { padding-block: 5rem; }
+  .lista-topo { grid-template-columns: 1fr; padding-block: 3rem 4rem; background: linear-gradient(var(--noite) 30%, rgb(1 21 47 / 0) 60%), url(../img/flor-de-lis.svg), var(--marinho); }
+  .lista-topo p { margin-top: 1rem; font-size: 1.125rem; }
+  .lista { padding-block: 4rem; }
+  .lista ul { gap: 2.25rem; }
   .clube { padding-top: 4rem; }
   .clube-intro { margin-bottom: 4rem; font-size: 1.2rem; }
 }
