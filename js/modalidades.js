@@ -13,7 +13,7 @@
 
     const palco = novo("div", "esporte-palco");
     const img = estatua(m.nome, "(max-width: 52rem) 100vw, 55vw");
-    img.alt = `Estátua dourada do leão do Vallvier: ${m.nome}`;
+    img.alt = `O leão do Vallvier: ${m.nome}`;
     palco.append(img, texto);
 
     const lado = novo("div", "esporte-equipe");

@@ -16,8 +16,7 @@ Se o banco de dados mudar de endereço, atualize `js/config.js` e a linha `Conte
 - `modalidades.html`: a página das modalidades e equipes, que também vêm do painel.
 - `patrocinadores.html`: a página com todos os patrocinadores; as empresas vêm do painel.
 - `index.html`: os demais textos da página. O nome também está no `<title>` e nas descrições do topo.
-- `video/`: filme do leão, em MP4 e WebM (o mesmo filme nos dois). A capa é `img/filme-capa.webp`.
-- `img/modalidades/`: o leão de cada modalidade, em 640 e 1200 px. O nome do arquivo segue o da modalidade e entra na lista `ESTATUAS` de `js/comum.js`; sem estátua própria, aparece o leão da tocha.
+- `img/modalidades/`: o leão de cada modalidade, em 640 e 1200 px. O nome do arquivo segue o da modalidade e entra na lista `ESTATUAS` de `js/comum.js`; sem imagem própria, aparece o leão da tocha. A abertura usa `img/abertura-*.webp`.
 - `img/`: escudo em três tamanhos, ícones e logos iniciais dos patrocinadores.
 
 ## Publicar

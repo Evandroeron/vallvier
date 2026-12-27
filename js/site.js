@@ -158,38 +158,6 @@
     }
   }
 
-  // Filme da abertura: a tocha acende quando a página abre, e ele para na cena final
-  const filme = document.querySelector(".abertura");
-  const video = filme.querySelector("video");
-  const pausaFilme = filme.querySelector(".pausa");
-  let pausadoPelaPessoa = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function estadoFilme() {
-    filme.classList.toggle("parada", video.paused);
-    pausaFilme.setAttribute("aria-label", video.ended ? "Ver o filme de novo" : video.paused ? "Tocar filme" : "Pausar filme");
-  }
-  video.addEventListener("play", estadoFilme);
-  video.addEventListener("pause", estadoFilme);
-  video.addEventListener("ended", estadoFilme);
-  estadoFilme();
-  // Sem o filme (economia de bateria ou menos movimento), mostra a cena final, com a tocha acesa
-  const semFilme = () => {
-    if (!video.currentTime) video.poster = "img/filme-capa.webp";
-    estadoFilme();
-  };
-  if (pausadoPelaPessoa) semFilme();
-  pausaFilme.addEventListener("click", () => {
-    pausadoPelaPessoa = !video.paused;
-    if (video.paused) video.play().catch(estadoFilme);
-    else video.pause();
-  });
-  new IntersectionObserver(
-    ([e]) => {
-      if (!e.isIntersecting) video.pause();
-      else if (!pausadoPelaPessoa && !video.ended) video.play().catch(semFilme);
-    },
-    { threshold: 0.25 }
-  ).observe(filme);
-
   // Escudo: aproxima o símbolo escolhido
   const palco = document.querySelector(".palco");
   const imagem = palco.querySelector("img");
