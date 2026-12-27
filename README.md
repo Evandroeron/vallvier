@@ -19,6 +19,8 @@ Se o banco de dados mudar de endereço, atualize `js/config.js` e a linha `Conte
 
 ## Publicar
 
+Depois de mudar CSS ou JS, rode `python3 versionar.py`: ele evita que o celular misture arquivos novos e antigos.
+
 Envie todos os arquivos e pastas para qualquer hospedagem de site estático com HTTPS.
 
 As fontes (Grenze e Hanken Grotesk) são livres; as licenças estão em `fonts/`.
