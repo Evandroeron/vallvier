@@ -221,7 +221,7 @@
     .catch((erro) => console.warn("Usando o conteúdo de config.js:", erro.message))
     .finally(() => {
       montarBarras();
-      montarComuns(clube.parceiros);
+      montarComuns();
       montarRedes();
     });
 })();

@@ -159,6 +159,12 @@ h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
 .apoio-rodape img { width: auto; height: 3rem; max-width: 11rem; object-fit: contain; }
 .apoio-master img { height: 4.5rem; max-width: 16rem; }
 .apoio-apoiadores img { height: 2.25rem; max-width: 8rem; }
+.apoio-pagina { gap: 2rem; padding-block: 5rem 6rem; }
+.apoio-pagina h2 { font-size: 1.1rem; }
+.apoio-pagina ul { gap: 2.5rem 4.5rem; }
+.apoio-pagina img { height: 4.75rem; max-width: 17rem; }
+.apoio-pagina .apoio-master img { height: 8rem; max-width: 28rem; }
+.apoio-pagina .apoio-apoiadores img { height: 3.5rem; max-width: 12rem; }
 
 /* Patrocinadores */
 .parceiros { background: var(--noite); color: var(--branco); padding-top: 4rem; }
@@ -283,26 +289,9 @@ form .botao { justify-self: start; }
 .topo nav a[aria-current] { color: var(--ouro); }
 .ver-todos { padding: 0 var(--lado) 4rem; }
 .ver-todos a { display: inline-block; padding: .6rem 0; font-weight: 600; color: var(--ouro); }
-.lista-topo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem clamp(2rem, 6vw, 6rem); padding: 6rem var(--lado); background: var(--noite); color: var(--branco); }
-.lista-topo h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .92; }
+.lista-topo { padding: 5rem var(--lado); background: var(--noite); color: var(--branco); }
+.lista-topo h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); }
 .lista-topo p { max-width: 26em; margin-top: 1.5rem; font-size: 1.25rem; }
-.lista-master h2 { margin-bottom: 1.75rem; color: var(--ouro); font-size: clamp(1.6rem, 3vw, 2.25rem); }
-.lista-master ul { display: grid; gap: 3rem; }
-.lista { padding: 5rem var(--lado); background: var(--branco); }
-.lista + .lista { padding-top: 0; }
-.lista h2 { margin-bottom: 2.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid #b98230; font-size: clamp(2.2rem, 4.5vw, 3.5rem); }
-.lista ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; }
-.marca-empresa { display: grid; justify-items: start; text-decoration: none; }
-.placa { display: grid; place-items: center; width: 100%; height: 11rem; margin-bottom: 1.1rem; padding: 1.75rem 2rem; background: #fff; border: 1px solid #d9dee6; border-radius: var(--raio); transition: border-color .3s; }
-.placa img { width: auto; max-height: 100%; min-height: 0; object-fit: contain; }
-.marca-empresa strong { font: 500 1.7rem/1.1 Grenze, serif; }
-.visitar { margin-top: .4rem; font-size: 1rem; text-decoration: underline; text-underline-offset: .25em; }
-a.marca-empresa:hover .placa { border-color: #b98230; }
-.lista-master .placa { height: clamp(11rem, 19vw, 16rem); margin-bottom: 1.75rem; }
-.lista-master .marca-empresa strong { font-size: 2.1rem; }
-.lista-apoiadores ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
-.lista-apoiadores .placa { height: 8rem; padding: 1.25rem; }
-.lista-apoiadores strong { font-size: 1.35rem; }
 .lista-convite { grid-template-columns: 1fr; }
 
 @media (max-width: 52rem) {
@@ -334,10 +323,12 @@ a.marca-empresa:hover .placa { border-color: #b98230; }
   .simbolos button[aria-pressed="true"] + p { display: block; }
   .palco { width: min(100%, 38svh); }
   .patrocinio, .contato { padding-block: 5rem; }
-  .lista-topo { grid-template-columns: 1fr; padding-block: 3rem 4rem; }
+  .lista-topo { padding-block: 3rem; }
+  .apoio-pagina ul { gap: 2rem 2.5rem; }
+  .apoio-pagina img { height: 3.5rem; max-width: 12rem; }
+  .apoio-pagina .apoio-master img { height: 5.5rem; max-width: 100%; }
+  .apoio-pagina .apoio-apoiadores img { height: 2.75rem; max-width: 9rem; }
   .lista-topo p { margin-top: 1rem; font-size: 1.125rem; }
-  .lista { padding-block: 4rem; }
-  .lista ul { gap: 2.25rem; }
   .abertura { min-height: calc(100svh - 6rem); }
   .abertura-cena { height: 66svh; object-position: 86% 50%; }
   .abertura::before { background: linear-gradient(transparent 32svh, var(--noite) 64svh); }

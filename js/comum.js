@@ -172,14 +172,11 @@ window.SITE = (function () {
     document.querySelector(".cabeca").after(a);
   }
 
-  // Logos dos patrocinadores acima do rodapé. A página de patrocinadores já é a lista inteira.
-  async function montarApoio(parceiros) {
-    const rodape = document.querySelector(".rodape");
-    if (!rodape || document.querySelector(".lista-master")) return;
-    const p = parceiros ?? await ler("patrocinadores?select=nome,logo,site,nivel&order=ordem,id").then(separarPorTipo).catch(() => clube.parceiros);
+  // Logos dos patrocinadores, separados por nível, sem caixas
+  function blocoApoio(p, tipos) {
     const secao = novo("section", "apoio-rodape");
     secao.setAttribute("aria-label", "Patrocinadores e apoiadores");
-    ["master", "oficiais", "apoiadores"].forEach((tipo) => {
+    tipos.forEach((tipo) => {
       const lista = p[tipo] ?? [];
       if (!lista.length) return;
       const ul = novo("ul", `apoio-${tipo}`);
@@ -190,9 +187,18 @@ window.SITE = (function () {
       });
       secao.append(novo("h2", "", TITULOS[tipo][lista.length === 1 ? 0 : 1]), ul);
     });
+    return secao;
+  }
+
+  // Acima do rodapé das páginas internas. A inicial tem as barras e a de patrocinadores já é a lista.
+  async function montarApoio() {
+    const rodape = document.querySelector(".rodape");
+    if (!rodape || document.querySelector(".abertura, .listas")) return;
+    const p = await ler("patrocinadores?select=nome,logo,site,nivel&order=ordem,id").then(separarPorTipo).catch(() => clube.parceiros);
+    const secao = blocoApoio(p, ["master", "oficiais", "apoiadores"]);
     if (secao.children.length) rodape.before(secao);
   }
-  const montarComuns = (parceiros) => Promise.allSettled([montarProximo(), montarApoio(parceiros)]);
+  const montarComuns = () => Promise.allSettled([montarProximo(), montarApoio()]);
 
   // Cartão de notícia, usado na página inicial e na lista
   function cartaoNoticia(n) {
@@ -213,5 +219,5 @@ window.SITE = (function () {
     return li;
   }
 
-  return { montarComuns, cartaoNoticia, dataCurta, ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, criarItem, montarBarras, montarRedes, TITULOS };
+  return { montarComuns, blocoApoio, cartaoNoticia, dataCurta, ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, criarItem, montarBarras, montarRedes, TITULOS };
 })();
