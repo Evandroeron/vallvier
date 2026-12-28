@@ -57,5 +57,6 @@
       montar();
       montarBarras();
       montarRedes();
+      window.SITE.montarComuns();
     });
 })();

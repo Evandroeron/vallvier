@@ -497,6 +497,65 @@
       ].filter(Boolean);
     },
 
+    async noticias() {
+      const itens = ok(await banco.from("noticias").select("*").order("publicada_em", { ascending: false }).order("id", { ascending: false }));
+      const editar = (item) => {
+        const [previa, arquivo] = campoImagem("Foto (opcional)", item?.imagem);
+        janela(item ? "Editar notícia" : "Nova notícia", [
+          campo("Título", { name: "titulo", value: item?.titulo ?? "", required: true, maxLength: 140 }),
+          el("label", {}, "Resumo, uma ou duas frases que aparecem na lista (opcional)", el("textarea", { name: "resumo", rows: 2, maxLength: 300, value: item?.resumo ?? "" })),
+          el("label", {}, "Texto. Deixe uma linha em branco entre os parágrafos", el("textarea", { name: "texto", rows: 10, maxLength: 10000, required: true, value: item?.texto ?? "" })),
+          previa, arquivo,
+          item?.imagem ? marcar("Tirar a foto atual", { name: "semimagem" }) : null,
+          campo("Data e hora da publicação", { name: "publicada_em", type: "datetime-local", required: true, value: paraCampo(item?.publicada_em ?? Date.now()) }),
+          marcar("Mostrar no site", { name: "ativo", checked: item?.ativo ?? true }),
+        ].filter(Boolean), async (f) => {
+          const foto = f.arquivo.files[0];
+          const imagemNova = foto ? await enviarImagem(foto, "noticias", 1600) : f.semimagem?.checked ? "" : item?.imagem ?? "";
+          const dados = {
+            titulo: f.titulo.value.trim(), resumo: f.resumo.value.trim(), texto: f.texto.value.trim(),
+            imagem: imagemNova, publicada_em: doCampo(f.publicada_em.value), ativo: f.ativo.checked,
+          };
+          try {
+            if (!dados.titulo) throw new Error("Escreva o título.");
+            if (item) ok(await banco.from("noticias").update(dados).eq("id", item.id).select().single());
+            else ok(await banco.from("noticias").insert(dados).select().single());
+          } catch (erro) {
+            if (foto) await apagarImagens([imagemNova]);
+            throw erro;
+          }
+          if (item && item.imagem !== imagemNova) await apagarImagens([item.imagem]);
+        });
+      };
+      const agora = Date.now();
+      const situacaoDe = (n) => (!n.ativo ? ["Oculta", "", false] : Date.parse(n.publicada_em) > agora ? [`Aparece em ${dataHora(n.publicada_em)}`, "vencendo", false] : ["No site", "vigente", true]);
+      const linha = (n) => {
+        const [texto, cor, noSite] = situacaoDe(n);
+        return el("li", { className: noSite ? "" : "oculto" },
+          el("div", {}, el("strong", { textContent: n.titulo }), `${dataHora(n.publicada_em)} `, el("span", { className: `selo ${cor}`, textContent: texto })),
+          el("div", { className: "acoes" },
+            el("button", { type: "button", textContent: "Editar", ariaLabel: `Editar ${n.titulo}`, onclick: () => editar(n) }),
+            el("button", {
+              type: "button", className: "perigo", textContent: "Excluir", ariaLabel: `Excluir ${n.titulo}`,
+              onclick: async (ev) => {
+                if (!confirm(`Excluir "${n.titulo}"?`)) return;
+                const certo = await fazer(ev.currentTarget, async () => {
+                  ok(await banco.from("noticias").delete().eq("id", n.id));
+                  await apagarImagens([n.imagem]);
+                }, "Excluído");
+                if (certo) mostrarAba(abaAtual);
+              },
+            })));
+      };
+      return [
+        el("div", { className: "cabeca" }, el("h2", { textContent: "Notícias" }),
+          el("button", { type: "button", className: "principal", textContent: "Nova notícia", onclick: () => editar(null) })),
+        el("p", { className: "ajuda", textContent: "As três mais recentes aparecem na página inicial e todas ficam na página Notícias. Com a data no futuro, a notícia só aparece quando chegar a hora." }),
+        itens.length ? el("ul", { className: "lista sem-imagem" }, ...itens.map(linha))
+          : el("p", { className: "vazio", textContent: "Nenhuma notícia ainda. Toque em “Nova notícia” para publicar a primeira." }),
+      ];
+    },
+
     async agenda() {
       const [itens, modalidades] = await Promise.all([
         banco.from("eventos").select("*, modalidades(nome)").order("inicio").order("id").then(ok),
@@ -748,7 +807,7 @@
   let pedido = 0;
   async function mostrarAba(nome) {
     const equipe = /^equipe-(\d+)$/.exec(nome);
-    if (!equipe && !["inicio", "agenda", "barra", "patrocinadores", "modalidades", "contato", "conta"].includes(nome)) nome = "inicio";
+    if (!equipe && !["inicio", "noticias", "agenda", "barra", "patrocinadores", "modalidades", "contato", "conta"].includes(nome)) nome = "inicio";
     const mudou = nome !== abaAtual;
     abaAtual = nome;
     history.replaceState(null, "", `#${nome}`);

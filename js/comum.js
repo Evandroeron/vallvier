@@ -153,5 +153,65 @@ window.SITE = (function () {
     lista.hidden = !lista.children.length;
   });
 
-  return { ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, criarItem, montarBarras, montarRedes, TITULOS };
+  const FUSO = "America/Sao_Paulo";
+  const dataCurta = (t, opcoes) => new Intl.DateTimeFormat("pt-BR", { timeZone: FUSO, ...opcoes }).format(new Date(t));
+
+  // Faixa do próximo jogo logo abaixo do menu. A página inicial já tem o banner da agenda.
+  async function montarProximo() {
+    if (document.querySelector(".agenda")) return;
+    const [e] = await ler("eventos?select=tipo,titulo,adversario,em_casa,local,inicio&situacao=eq.confirmado&order=inicio,id&limit=1");
+    if (!e) return;
+    const a = novo("a", "proximo");
+    a.href = "index.html#agenda";
+    const nome = e.tipo === "evento" ? e.titulo : e.em_casa ? `${clube.nome} x ${e.adversario}` : `${e.adversario} x ${clube.nome}`;
+    const rotulo = Date.now() >= Date.parse(e.inicio) ? "Acontecendo agora" : e.tipo === "jogo" ? "Próximo jogo" : "Próximo evento";
+    const hora = novo("time", "", dataCurta(e.inicio, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
+    hora.dateTime = e.inicio;
+    a.append(novo("span", "proximo-rotulo", rotulo), novo("strong", "", nome), hora);
+    if (e.local) a.append(novo("span", "proximo-local", e.local));
+    document.querySelector(".cabeca").after(a);
+  }
+
+  // Logos dos patrocinadores acima do rodapé. A página de patrocinadores já é a lista inteira.
+  async function montarApoio(parceiros) {
+    const rodape = document.querySelector(".rodape");
+    if (!rodape || document.querySelector(".lista-master")) return;
+    const p = parceiros ?? await ler("patrocinadores?select=nome,logo,site,nivel&order=ordem,id").then(separarPorTipo).catch(() => clube.parceiros);
+    const secao = novo("section", "apoio-rodape");
+    secao.setAttribute("aria-label", "Patrocinadores e apoiadores");
+    ["master", "oficiais", "apoiadores"].forEach((tipo) => {
+      const lista = p[tipo] ?? [];
+      if (!lista.length) return;
+      const ul = novo("ul", `apoio-${tipo}`);
+      lista.forEach((d) => {
+        const li = criarItem(tipo, d);
+        li.querySelector("img").loading = "lazy";
+        ul.append(li);
+      });
+      secao.append(novo("h2", "", TITULOS[tipo][lista.length === 1 ? 0 : 1]), ul);
+    });
+    if (secao.children.length) rodape.before(secao);
+  }
+  const montarComuns = (parceiros) => Promise.allSettled([montarProximo(), montarApoio(parceiros)]);
+
+  // Cartão de notícia, usado na página inicial e na lista
+  function cartaoNoticia(n) {
+    const a = novo("a", "noticia");
+    a.href = `noticias.html?id=${n.id}`;
+    const foto = novo("div", n.imagem ? "noticia-foto" : "noticia-foto sem-foto");
+    const img = novo("img");
+    img.src = n.imagem || "img/escudo-900.webp";
+    img.alt = "";
+    img.loading = "lazy";
+    foto.append(img);
+    const hora = novo("time", "", dataCurta(n.publicada_em, { day: "numeric", month: "long", year: "numeric" }));
+    hora.dateTime = n.publicada_em;
+    a.append(foto, hora, novo("h3", "", n.titulo));
+    if (n.resumo) a.append(novo("p", "", n.resumo));
+    const li = novo("li");
+    li.append(a);
+    return li;
+  }
+
+  return { montarComuns, cartaoNoticia, dataCurta, ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, criarItem, montarBarras, montarRedes, TITULOS };
 })();

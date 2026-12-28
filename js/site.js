@@ -1,22 +1,31 @@
 (function () {
   const clube = window.CLUBE;
 
-  const { ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, montarBarras, montarRedes } = window.SITE;
+  const { ler, usarConfiguracoes, separarPorTipo, apelido, estatua, novo, montarBarras, montarRedes, montarComuns, cartaoNoticia } = window.SITE;
   document.title = clube.nome;
 
   async function carregar() {
-    const [[config], patrocinadores, modalidades, agenda] = await Promise.all([
+    const [[config], patrocinadores, modalidades, agenda, noticias] = await Promise.all([
       ler("configuracoes?select=*"),
       ler("patrocinadores?select=*&order=ordem,id"),
       ler("modalidades?select=nome,descricao&order=ordem,id"),
       ler("eventos?select=*,modalidades(nome)&order=inicio,id&limit=6"),
+      ler("noticias?select=id,titulo,resumo,imagem,publicada_em&order=publicada_em.desc,id.desc&limit=3"),
     ]);
     usarConfiguracoes(config);
     clube.parceiros = separarPorTipo(patrocinadores);
     montarModalidades(modalidades);
+    montarNoticias(noticias);
     clube.agenda = agenda;
     montarAgenda();
     setInterval(montarAgenda, 30000);
+  }
+
+  // As três notícias mais recentes. Sem nenhuma, a seção não aparece.
+  function montarNoticias(noticias) {
+    const secao = document.querySelector(".novidades");
+    secao.querySelector("ul").replaceChildren(...noticias.map(cartaoNoticia));
+    secao.hidden = !noticias.length;
   }
 
   // Uma estátua por modalidade: cada uma abre a página já na escolhida
@@ -212,6 +221,7 @@
     .catch((erro) => console.warn("Usando o conteúdo de config.js:", erro.message))
     .finally(() => {
       montarBarras();
+      montarComuns(clube.parceiros);
       montarRedes();
     });
 })();

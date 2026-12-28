@@ -93,5 +93,6 @@
     .finally(() => {
       montarBarras();
       montarRedes();
+      window.SITE.montarComuns();
     });
 })();
