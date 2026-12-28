@@ -190,15 +190,7 @@ window.SITE = (function () {
     return secao;
   }
 
-  // Acima do rodapé das páginas internas. A inicial tem as barras e a de patrocinadores já é a lista.
-  async function montarApoio() {
-    const rodape = document.querySelector(".rodape");
-    if (!rodape || document.querySelector(".abertura, .listas")) return;
-    const p = await ler("patrocinadores?select=nome,logo,site,nivel&order=ordem,id").then(separarPorTipo).catch(() => clube.parceiros);
-    const secao = blocoApoio(p, ["master", "oficiais", "apoiadores"]);
-    if (secao.children.length) rodape.before(secao);
-  }
-  const montarComuns = () => Promise.allSettled([montarProximo(), montarApoio()]);
+  const montarComuns = () => montarProximo().catch(() => {});
 
   // Cartão de notícia, usado na página inicial e na lista
   function cartaoNoticia(n) {
