@@ -4,6 +4,25 @@ window.SITE = (function () {
 
   document.querySelectorAll("[data-nome]").forEach((el) => (el.textContent = clube.nome));
 
+  // Menu: no celular abre e fecha pelo botão; ao rolar, o escudo encolhe
+  const topo = document.querySelector(".topo");
+  const botaoMenu = topo.querySelector(".menu-botao");
+  const abrirMenu = (aberto) => {
+    topo.classList.toggle("aberto", aberto);
+    botaoMenu.setAttribute("aria-expanded", aberto);
+  };
+  botaoMenu.addEventListener("click", () => abrirMenu(!topo.classList.contains("aberto")));
+  topo.querySelector("nav").addEventListener("click", (e) => e.target.closest("a") && abrirMenu(false));
+  document.addEventListener("click", (e) => topo.contains(e.target) || abrirMenu(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !topo.classList.contains("aberto")) return;
+    abrirMenu(false);
+    botaoMenu.focus();
+  });
+  const rolou = () => topo.classList.toggle("rolou", scrollY > 60);
+  addEventListener("scroll", rolou, { passive: true });
+  rolou();
+
   // Conteúdo editado no painel. Se o banco não responder, vale o que está em config.js.
   async function ler(consulta) {
     const r = await fetch(`${clube.banco.url}/rest/v1/${consulta}`, {
