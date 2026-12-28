@@ -178,35 +178,7 @@
     }
   }
 
-  // Escudo: aproxima o símbolo escolhido
-  const palco = document.querySelector(".palco");
-  const imagem = palco.querySelector("img");
-  const simbolos = [...document.querySelectorAll(".simbolos button")];
-  const inteiro = document.querySelector(".ver-inteiro");
-
-  function mostrar(botao) {
-    simbolos.forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
-    inteiro.hidden = !botao;
-    palco.classList.toggle("perto", !!botao);
-    if (!botao) {
-      imagem.style.transform = "";
-      return;
-    }
-    const x = Number(botao.dataset.x);
-    const y = Number(botao.dataset.y);
-    const zoom = Number(botao.dataset.zoom);
-    // Leva o ponto (x, y) da imagem, em %, para o centro do palco
-    imagem.style.transform = `translate(${(50 - x) * zoom}%, ${(50 - y) * zoom}%) scale(${zoom})`;
-  }
-  simbolos.forEach((b) =>
-    b.addEventListener("click", () => mostrar(b.getAttribute("aria-pressed") === "true" ? null : b))
-  );
-  inteiro.addEventListener("click", () => {
-    mostrar(null);
-    simbolos[0].focus({ preventScroll: true });
-  });
-
-  // Quem chega por um link como #escudo: enquanto a página carrega e muda de altura,
+  // Quem chega por um link como #agenda: enquanto a página carrega e muda de altura,
   // mantém a parte pedida no lugar, até a pessoa mexer na página
   const alvo = location.hash && document.getElementById(location.hash.slice(1));
   if (alvo) {
